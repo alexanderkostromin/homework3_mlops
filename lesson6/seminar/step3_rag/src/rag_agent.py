@@ -40,7 +40,7 @@ class RagAgent:
             f"Описание позы: {pose['description']}\nКоординаты: {pose['pose']}\n"
             for pose in retrieved_poses
         ])
-        logger.debug(f"📘 Контекст:\n{context}")
+        logger.debug(f"Контекст:\n{context}")
 
         system_prompt = (
             "Ты — помощник-аниматор, который создает анимации на основе описаний поз."
