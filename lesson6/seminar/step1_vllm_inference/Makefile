@@ -18,7 +18,7 @@ install:
 
 start:
 	@echo "Starting Ollama service..."
-	docker-compose up -d
+	docker compose up -d
 	@sleep 5
 	@echo "Ollama ready at http://localhost:11434"
 	@echo "Now run: make pull"
@@ -30,15 +30,15 @@ pull:
 
 stop:
 	@echo "Stopping Ollama service..."
-	docker-compose down
+	docker compose down
 	@echo "Stopped!"
 
 logs:
-	docker-compose logs -f ollama
+	docker compose logs -f ollama
 
 test:
 	@echo "Testing Ollama client..."
-	poetry run python test_scripts/test_client.py
+	PYTHONPATH=. poetry run python test_scripts/test_client.py
 
 notebook:
 	@echo "Starting Jupyter notebook..."
@@ -46,7 +46,7 @@ notebook:
 
 clean: stop
 	@echo "Cleaning up..."
-	docker-compose down -v
+	docker compose down -v
 	@echo "Cleanup completed!"
 
 restart: stop start

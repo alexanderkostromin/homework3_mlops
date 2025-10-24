@@ -73,16 +73,14 @@ class PoseAgent:
             }
         ]
 
-        self.system_message = """Create pose sequences for actions.
-
-COORDINATES: Torso (0,0), Head (0,60), Hands Y=35, Knees Y=-50
-
-EXAMPLES:
-WAVE: [{"Torso":[0,0],"Head":[0,60],"RH":[20,40],"LH":[-40,30],"RK":[15,-50],"LK":[-15,-50]},
-       {"Torso":[0,0],"Head":[0,60],"RH":[30,70],"LH":[-40,30],"RK":[15,-50],"LK":[-15,-50]}]
-
-JUMP: [{"Torso":[0,0],"Head":[0,60],"RH":[25,35],"LH":[-25,35],"RK":[15,-50],"LK":[-15,-50]},
-       {"Torso":[0,10],"Head":[0,70],"RH":[30,55],"LH":[-30,55],"RK":[10,-30],"LK":[-10,-30]}]"""
+        self.system_message = """Ты — помощник-аниматор. Используй все переданные позы и создай анимацию. 
+        Вызови функцию create_animation с аргументами:
+        {
+        "action": "танец макарена",
+        "poses": [все переданные позы]
+        }
+        Нужно вернуть результат в виде tool_call, чтобы GIF был анимированным.
+        """
 
     def _call_function(self, function_name: str, arguments: Dict[str, Any]) -> Dict:
         import base64

@@ -22,7 +22,7 @@ install:
 
 start-ollama:
 	@echo "Starting Ollama service..."
-	docker-compose up -d ollama
+	docker compose up -d ollama
 	@sleep 5
 	@echo "Ollama ready. Now run: make pull"
 
@@ -33,25 +33,25 @@ pull:
 
 start-pose:
 	@echo "Building and starting Pose Visualization service..."
-	docker-compose up -d --build pose_api
+	docker compose up -d --build pose_api
 	@echo "Pose API ready at http://localhost:8001"
 
 start-all:
 	@echo "Starting all services..."
-	docker-compose up -d --build
+	docker compose up -d --build
 	@sleep 5
 	@echo "Services ready. Run: make pull"
 
 stop:
 	@echo "Stopping all services..."
-	docker-compose down
+	docker compose down
 	@echo "Stopped!"
 
 logs-ollama:
-	docker-compose logs -f ollama
+	docker compose logs -f ollama
 
 logs-pose:
-	docker-compose logs -f pose_api
+	docker compose logs -f pose_api
 
 test:
 	@echo "Testing Pose Agent with function calling..."
@@ -67,7 +67,7 @@ notebook:
 
 clean: stop
 	@echo "Cleaning up..."
-	docker-compose down -v
+	docker compose down -v
 	@echo "Cleanup completed!"
 
 restart: stop start-all
