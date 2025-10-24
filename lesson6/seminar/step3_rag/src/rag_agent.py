@@ -2,11 +2,12 @@ import json
 import base64
 import logging
 from typing import Any, Dict
+
+# from pose_agent import PoseAgent
+# from pose_retriever import PoseRetriever
+
 from pose_agent import PoseAgent
 from pose_retriever import PoseRetriever
-
-# from step2_function_calling.src.pose_agent import PoseAgent
-# from step3_rag.src.pose_retriever import PoseRetriever
 
 
 logging.basicConfig(
