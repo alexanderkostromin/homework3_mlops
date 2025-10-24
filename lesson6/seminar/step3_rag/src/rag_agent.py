@@ -25,7 +25,7 @@ class RagAgent:
         self.retriever = retriever
         self.pose_agent = pose_agent
 
-    def chat(self, query: str, top_k=None) -> Dict[str, Any]:
+    def chat(self, query: str, top_k=None):
         logger.info(f"Получен запрос: '{query}'")
 
         logger.info(f"Извлекаем топ-{top_k} релевантных поз")
